@@ -1,0 +1,140 @@
+\documentclass[12pt, a4paper]{article}
+
+% ========================================================
+% PACKAGES
+% ========================================================
+\usepackage[top=3cm, bottom=3cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}       % For images
+\usepackage{xcolor}         % For colors
+\usepackage{tikz}           % For the page border/outline
+\usepackage{eso-pic}        % To place the border on every page
+\usepackage{fancyhdr}       % For headers/footers
+\usepackage{titlesec}       % For custom section styling
+\usepackage{enumitem}       % For better list formatting
+\usepackage{hyperref}       % For hyperlinks in TOC
+\usepackage{amsmath}
+\usepackage{eso-pic}   % For borders
+\usepackage{enumitem}
+\setlist[itemize,1]{label=$\bullet$}
+\usetikzlibrary{calc}
+% ========================================================
+% COLORS & STYLE DEFINITIONS
+% ========================================================
+% Define the exact cyan/blue used in the document
+\definecolor{sectioncolor}{RGB}{15, 110, 198}
+\definecolor{themeblue}{RGB}{0, 176, 240} % Cyan-like blue from DGM file
+\definecolor{darkblue}{RGB}{7, 54, 98}   % Darker blue for text if needed
+
+\definecolor{borderblue}{RGB}{0, 176, 240}   
+
+\definecolor{pointsred}{RGB}{220, 50, 50} % Red for points
+
+% Hyperlink setup
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,        % TOC links are black
+    urlcolor=darkblue,
+    citecolor=black
+}
+
+% ========================================================
+% BLUE PAGE BORDER CONFIGURATION
+% ========================================================
+\AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture, overlay]
+        \draw[borderblue, line width=1pt] 
+        ($(current page.north west) + (1cm,-1cm)$) 
+        rectangle 
+        ($(current page.south east) + (-1cm,1cm)$);
+    \end{tikzpicture}
+}
+% ========================================================
+% ENGLISH FONT SUPPORT
+% ========================================================
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+
+
+
+% ========================================================
+% PAGE BREAK CONFIGURATION
+% ========================================================
+% This forces a new page before every \section (Question)
+\newcommand{\sectionbreak}{\clearpage}
+
+\newcommand{\subsectionbreak}{\clearpage}
+
+
+% ========================================================
+% TOC & NUMBERING SETTINGS
+% ========================================================
+% 1. Show 3 levels in Table of Contents
+\setcounter{tocdepth}{3}
+
+% 2. Remove Numbering globally (0 means no numbers for sections)
+\setcounter{secnumdepth}{0}
+
+% ========================================================
+% SECTION STYLING
+% ========================================================
+
+% 1. Section (Bottom of Page, Big Font, No Number)
+\titleformat{\section}[display]
+  % Format: New Page, Push to bottom, Color, Big Font
+  {\clearpage\vspace*{\fill}\fontsize{30}{45}\bfseries} 
+  {}       % No Label (No number)
+  {0pt}    % No separation
+  {\raggedright} % Align to right (in Persian context)
+  [{\color{darkblue}\titlerule[3pt]}] % A thick blue line below the title
+
+% 2. Subsection (Blue text with Blue Line)
+\titleformat{\subsection}
+  {\normalfont\large\bfseries}
+  {} % No number label if you want subsections unnumbered too, otherwise put \thesubsection
+  {0em}
+  {}
+  [{\color{darkblue}\titlerule[1pt]}]
+
+% 3. Subsubsection (Blue text, No Number)
+\titleformat{\subsubsection}
+  {\color{darkblue}\normalfont\normalsize\bfseries}
+  {}
+  {0em}
+  {}
+% Command for Points in Red
+\newcommand{\score}[1]{\hfill \textcolor{pointsred}{\small (#1 نمره)}}
+% ========================================================
+% PERSIAN LANGUAGE SUPPORT (Must be last)
+% ========================================================
+\usepackage{xepersian}
+\settextfont[Scale=1.1, AutoFakeBold=1.5, Path=./, Extension=.ttf]{BNazanin}
+\setlatintextfont[Scale=1.0]{Times New Roman}
+\setdigitfont[Scale=1.1, Path=./, Extension=.ttf]{BNazanin}
+
+\renewcommand{\contentsname}{فهرست}
+
+\begin{document}
+
+% PAGE 1: TITLE PAGE 
+\include{content/title_page}
+% PAGE 2: TABLE OF CONTENTS
+\tableofcontents
+\newpage
+
+% ========================================================
+% CONTENT PAGES (Starting Page 3)
+% ========================================================
+\setcounter{page}{3} % Start counting from 3
+
+% --- QUESTIONs ---
+\include{content/section_1}
+\include{content/section_2}
+% LAST PAGE: SUBMISSION NOTES
+\include{content/last_page}
+
+\begin{latin}
+    \bibliographystyle{ieeetr}
+    \bibliography{refs}
+\end{latin}
+
+\end{document}
